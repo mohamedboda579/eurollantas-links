@@ -1,12 +1,15 @@
-// Agrega "(Vengo de Instagram / TikTok / Facebook / Google)" al mensaje de WhatsApp de ventas,
+// Agrega "(Vengo de Instagram / TikTok / Facebook / Google / ChatGPT)" al mensaje de WhatsApp de ventas,
 // para saber de dónde llega cada cliente. Si no se sabe, el enlace queda igual.
 (function () {
   var NUM = "5073909390", CLAVE = "eurollantas-origen";
   function detectar() {
     var p = (new URLSearchParams(location.search).get("o") || "").toLowerCase();
-    var porParam = { ig: "Instagram", instagram: "Instagram", tt: "TikTok", tiktok: "TikTok", fb: "Facebook", facebook: "Facebook", g: "Google", google: "Google" }[p];
+    var porParam = { ig: "Instagram", instagram: "Instagram", tt: "TikTok", tiktok: "TikTok", fb: "Facebook", facebook: "Facebook", g: "Google", google: "Google", chatgpt: "ChatGPT", gpt: "ChatGPT" }[p];
     if (porParam) return porParam;
+    var us = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase();
+    if (/chatgpt|openai/.test(us)) return "ChatGPT";
     var ua = navigator.userAgent || "", ref = document.referrer || "";
+    if (/(^|\.)(chatgpt|openai)\.com/i.test(ref.replace(/^https?:\/\//i, ""))) return "ChatGPT";
     if (/Instagram/i.test(ua) || /instagram\.com/i.test(ref)) return "Instagram";
     if (/musical_ly|TikTok|Bytedance/i.test(ua) || /tiktok\.com/i.test(ref)) return "TikTok";
     if (/FBAN|FBAV|FB_IAB/i.test(ua) || /facebook\.com|fb\.com/i.test(ref)) return "Facebook";

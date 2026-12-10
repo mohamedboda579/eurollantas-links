@@ -410,6 +410,7 @@ details.rin[open] > summary::after { content: "–"; }
     guardarHistorial();
     copiaCorreo(msg);
     var url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
+    if (window.euCount) window.euCount("pedido-talleres-enviado");
     var w = null;
     try { w = window.open(url, "_blank", "noopener"); } catch (e) {}
     if (!w) { window.location.href = url; }
@@ -500,5 +501,6 @@ details.rin[open] > summary::after { content: "–"; }
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   }
 </script>
+<script src="contador.js" defer></script>
 </body>
 </html>

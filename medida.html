@@ -81,6 +81,7 @@ select:focus-visible, .btn:focus-visible { outline:3px solid var(--ember); outli
     g.forEach(function (r) { if (yr >= r[0] && yr <= r[1]) s = r[2]; });
     if (!s) { res.hidden = true; return; }
     var car = m.value + " " + o.value + " " + y.value;
+    if (window.euCount) window.euCount("busqueda: " + car);
     $("car").textContent = car + (s.length > 1 ? " · según la versión, usa una de estas:" : " · usa:");
     $("sizes").innerHTML = "";
     s.forEach(function (z) { var e = document.createElement("span"); e.textContent = fmt(z); $("sizes").appendChild(e); });
@@ -93,5 +94,6 @@ select:focus-visible, .btn:focus-visible { outline:3px solid var(--ember); outli
 })();
 </script>
 <script src="/origen.js" defer></script>
+<script src="contador.js" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Contador de visitas (GoatCounter). Sin cookies ni datos personales.
    Para encenderlo: poner el código de la cuenta en CODE. Vacío = apagado. */
 (function () {
-  var CODE = "";
+  var CODE = "eurollantaspanama";
   if (!CODE) return;
   var s = document.createElement("script");
   s.async = true;

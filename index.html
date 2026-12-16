@@ -1,135 +1,125 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-type="place">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Llantas de segunda, usadas y seminuevas en Panamá | Eurollantas</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap">
 <style>
-/* Layout: una sola columna estrecha, banner de marca arriba, dos botones grandes, sucursales al final */
-:root {
-  --asphalt: #000000;
-  --panel: #161413;
-  --line: #342f2b;
-  --ink: #f5efe7;
-  --muted: #b3a89c;
-  --flame: #ff7a00;
-  --ember: #ffb21a;
-  --wa: #25d366;
-  --wa-ink: #07210f;
-  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
-  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color-scheme: dark;
+:root{
+  --ground:#0b0a09; --panel:#161412; --line:#2b2723; --ink:#f6f1ea; --muted:#a79d92;
+  --flame:#ff7a00; --ember:#ffb21a; --wa:#25d366; --wa-ink:#06200e;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px; --gut:max(16px,env(safe-area-inset-left,0px));
+  color-scheme:dark;
 }
-* { box-sizing: border-box; }
-body {
-  background: var(--asphalt);
-  color: var(--ink);
-  font: 400 16px/1.5 var(--body);
-  padding-inline: 0;
-}
-.wrap {
-  max-width: 480px;
-  margin-inline: auto;
-  padding-block: 0 32px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: flex; flex-direction: column; gap: 20px;
-}
-.logo { padding-top: 20px; }
-.logo img { display: block; width: 100%; max-width: 360px; height: auto; margin-inline: auto; }
-.offer {
-  display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
-  text-align: center;
-}
-.offer .price {
-  font: 700 64px/1 var(--display); color: var(--ember); letter-spacing: .01em;
-}
-.offer .what { font: 600 20px/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em; text-align: left; }
-.offer .what small { display: block; font: 400 14px/1.3 var(--body); text-transform: none; letter-spacing: 0; color: var(--muted); }
-.actions { display: flex; flex-direction: column; gap: 12px; }
-.btn {
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-  min-height: 64px; padding: 14px 20px; border-radius: 10px;
-  font: 700 24px/1.1 var(--display); text-transform: uppercase; letter-spacing: .05em;
-  text-decoration: none; transition: transform .12s ease, filter .12s ease;
-}
-.btn svg { width: 28px; height: 28px; flex: none; fill: currentColor; }
-.btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
-.btn:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
-.btn-wa { background: var(--wa); color: var(--wa-ink); }
-.btn-wa2 { background: transparent; color: var(--wa); border: 2px solid var(--wa); }
-.btn-order { background: var(--flame); color: #1a0d00; }
-.btn-ig { background: transparent; color: var(--ink); border: 2px solid var(--flame); }
-.mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.mini a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 68px; padding: 10px 4px; border: 2px solid var(--flame); border-radius: 10px; color: var(--ink); text-decoration: none; font: 700 14px/1.1 var(--display); text-transform: uppercase; letter-spacing: .05em; }
-.mini svg { width: 24px; height: 24px; fill: currentColor; }
-.mini a:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
-.tagline { margin: 0; text-align: center; font: 600 22px/1.2 var(--display); text-transform: uppercase; letter-spacing: .12em; color: var(--ember); }
-.hint { margin: 0; font-size: 14px; color: var(--muted); text-align: center; }
-.hint b { color: var(--ink); font-weight: 600; user-select: all; }
-.branches { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-.branches h2 {
-  margin: 0 0 8px; font: 600 15px/1.2 var(--display); text-transform: uppercase; letter-spacing: .12em; color: var(--ember);
-}
-.branches ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.branches li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.branches li:last-child { border-bottom: 0; padding-bottom: 0; }
-.sizes { margin-top: 14px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-.chips a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
-.chips a:hover { border-color: var(--flame); color: var(--ember); }
-.sizes .more { margin: 0; font-size: 14px; color: var(--muted); }
-.sizes .more a { color: var(--ember); }
-.b-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.b-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin: 0 0 10px; background: #111; }
-.b-name { font-size: 17px; font-weight: 600; }
-.b-status { white-space: nowrap; flex-shrink: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-.b-status.open { color: var(--wa); border-color: var(--wa); }
-.b-status.closed { color: #ff8a7a; border-color: #ff8a7a; }
-.b-hours { margin: 2px 0 10px; font-size: 14px; color: var(--muted); }
-.b-actions { display: flex; gap: 8px; }
-.b-actions a { flex: 1; text-align: center; padding: 10px 8px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); }
-.b-actions a.map { background: var(--flame); border-color: var(--flame); color: #000; }
-.b-actions a:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
-.promo { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-.promo h2 { margin: 0; font: 700 28px/1.1 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--ember); }
-.promo h2 span { color: var(--ink); }
-.promo .sub { margin: 4px 0 12px; font-size: 14px; color: var(--muted); }
-.promo details { border-top: 1px solid var(--line); }
-.promo summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; min-height: 48px; font: 700 24px/1.1 var(--display); letter-spacing: .03em; }
-.promo summary::-webkit-details-marker { display: none; }
-.promo summary::after { content: "+"; font: 600 24px/1 var(--body); color: var(--flame); }
-.promo details[open] summary::after { content: "\2212"; }
-.promo summary:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
-.promo details p { margin: 0 0 12px; font-size: 15px; color: var(--muted); }
-.promo .note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
-.promo .btn { margin-top: 12px; min-height: 56px; font-size: 20px; }
-.why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.why li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 600 17px/1.15 var(--display); text-transform: uppercase; letter-spacing: .04em; }
-.why li b { display: block; color: var(--ember); font-size: 22px; margin-bottom: 2px; }
-.rev { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; text-decoration: none; color: var(--ink); }
-.rev .n { font: 700 34px/1 var(--display); color: var(--ember); }
-.rev .n small { font: 400 14px/1.2 var(--body); color: var(--muted); display: block; }
-.rev .go { font: 700 16px/1 var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--flame); white-space: nowrap; }
-.rev:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
-.faq { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-.faq h2 { margin: 0 0 4px; font: 600 15px/1.2 var(--display); text-transform: uppercase; letter-spacing: .12em; color: var(--ember); }
-.faq details { border-top: 1px solid var(--line); }
-.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; min-height: 48px; font: 600 19px/1.15 var(--display); letter-spacing: .03em; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font: 600 24px/1 var(--body); color: var(--flame); }
-.faq details[open] summary::after { content: "\2212"; }
-.faq summary:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
-.faq p { margin: 0 0 12px; font-size: 15px; color: var(--muted); }
-.mgmt { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); text-align: center; opacity: .8; }
-.mgmt b { color: var(--muted); font-weight: 600; }
-.mgmt a { color: var(--muted); text-underline-offset: 3px; }
-.mgmt a:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
-.fine { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
-</style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--body)}
+img{max-width:100%;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:520px;margin-inline:auto;padding:0 var(--gut) 36px}
 
+/* barra superior */
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.top img{height:58px;width:auto}
+.pill{font:600 13px/1 var(--body);padding:7px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.pill.open{color:var(--wa);border-color:rgba(37,211,102,.35)}
+
+/* hero con foto real */
+.hero{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;max-height:560px;width:100%}
+.hero img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,0) 35%,rgba(11,10,9,.92) 88%)}
+.hero-copy{position:absolute;left:18px;right:18px;bottom:18px;z-index:1}
+h1{margin:0;font:800 clamp(40px,11vw,54px)/.92 var(--display);text-transform:uppercase;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--flame)}
+.hero-copy p{margin:10px 0 0;color:#e4dbd0;font-size:17px}
+
+/* botones: un solo estilo */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 18px;border-radius:12px;font:600 17px/1.1 var(--body);text-decoration:none;transition:transform .15s,filter .15s,background .15s}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-wa{background:var(--wa);color:var(--wa-ink)}
+.btn-line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-line:hover{border-color:#4a433c}
+.stack{display:grid;gap:10px;margin-top:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 .btn{font-size:15px;min-height:50px}
+
+h2{margin:0 0 12px;font:700 26px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+section{margin-top:40px}
+
+/* promo: el momento tipográfico */
+.promo{border-top:1px solid var(--line);padding-top:28px}
+.price{display:flex;align-items:baseline;gap:12px;margin:0}
+.price small{font:600 15px/1.2 var(--body);color:var(--muted);text-transform:none;max-width:9em}
+.price b{font:800 clamp(88px,26vw,128px)/.82 var(--display);color:var(--flame);letter-spacing:-.01em}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.sizes details{background:var(--panel);border:1px solid var(--line);border-radius:12px;transition:border-color .15s}
+.sizes details[open]{grid-column:1/-1;border-color:#4a433c}
+.sizes summary{list-style:none;cursor:pointer;padding:13px 14px;font:700 19px/1 var(--display);letter-spacing:.03em;display:flex;justify-content:space-between}
+.sizes summary::-webkit-details-marker{display:none}
+.sizes summary::after{content:"+";color:var(--muted)}
+.sizes details[open] summary::after{content:"–"}
+.sizes p{margin:0;padding:0 14px 13px;color:var(--muted);font-size:15px}
+
+/* fotos reales */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:40px}
+.shots a{border-radius:10px;overflow:hidden;aspect-ratio:1}
+.shots img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.shots a:hover img{transform:scale(1.03)}
+
+/* datos rápidos */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:14px;padding:0;list-style:none}
+.facts li{background:var(--ground);padding:14px;font-size:14px;color:var(--muted)}
+.facts b{display:block;color:var(--ink);font:700 20px/1.1 var(--display);text-transform:uppercase}
+.rev{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;transition:transform .15s,border-color .15s}
+.rev:hover{transform:translateY(-2px);border-color:#4a433c}
+.rev b{font:700 24px/1 var(--display);color:var(--ember)}
+.rev span{color:var(--muted);font-size:14px}
+
+/* sucursales: tarjetas pequeñas */
+.branches{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.branch{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.branch img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+.b-name{font:700 19px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.b-links{display:flex;gap:14px;margin-top:8px;font-size:14px;font-weight:600}
+.b-links a{text-decoration:none;color:var(--ember);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s}
+.b-links a:hover{background-size:100% 1px}
+.hours{margin:10px 0 0;color:var(--muted);font-size:14px}
+
+/* medidas */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{padding:9px 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font:600 15px/1 var(--body);transition:border-color .15s,transform .15s}
+.chips a:hover{border-color:var(--flame);transform:translateY(-2px)}
+.more{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.more a{color:var(--ink)}
+
+/* preguntas */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 14px;color:var(--muted)}
+
+footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
+footer p{margin:6px 0}
+
+/* entrada del hero, una vez */
+[data-enter]{opacity:0;transform:translateY(14px);animation:enter .7s cubic-bezier(.2,.7,.2,1) forwards}
+[data-enter="2"]{animation-delay:.12s}
+[data-enter="3"]{animation-delay:.24s}
+.loaded .hero img{transform:scale(1)}
+@keyframes enter{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-enter]{opacity:1;transform:none}}
+</style>
 <meta name="description" content="Eurollantas: llantas de segunda, usadas y seminuevas al detal y al mayor en Panamá. 4 locales. Escríbenos por WhatsApp.">
 <meta name="google-site-verification" content="WjaYMfXxZa3PVt9J1Vqc2b_1yGjmeoh7Os_zenwvpCA" />
 <meta property="og:title" content="Eurollantas Panamá">
@@ -137,126 +127,89 @@ body {
 <meta property="og:image" content="https://eurollantaspanama.com/logo.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="logo.jpg">
-<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿La instalación tiene costo?", "acceptedAnswer": {"@type": "Answer", "text": "No. La instalación es gratis con la compra de tus llantas."}}, {"@type": "Question", "name": "¿Qué son las llantas seminuevas?", "acceptedAnswer": {"@type": "Answer", "text": "Son llantas que ya se usaron poco y siguen en buen estado, a un precio mucho menor que las nuevas."}}, {"@type": "Question", "name": "¿Cómo sé qué medida necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Está impresa en el costado de tu llanta, por ejemplo 205/55 R16. También puedes usar el buscador por marca, modelo y año, o escribirnos por WhatsApp."}}, {"@type": "Question", "name": "¿Cuál es el horario?", "acceptedAnswer": {"@type": "Answer", "text": "De lunes a sábado, de 8:00 a.m. a 5:00 p.m. Domingo cerrado."}}, {"@type": "Question", "name": "¿Cómo puedo pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Con efectivo, Yappy, tarjeta o transferencia."}}, {"@type": "Question", "name": "¿Tienen mi medida?", "acceptedAnswer": {"@type": "Answer", "text": "Escríbenos por WhatsApp con tu medida, o con la marca, modelo y año de tu carro, y te confirmamos."}}]}</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.55 4.19 1.6 6.02L4 29l8.14-1.56a12.03 12.03 0 0 0 3.9.65C22.68 28.09 28 22.7 28 16.06 28 9.4 22.68 3 16.04 3Zm0 22.04c-1.2 0-2.38-.32-3.4-.93l-.25-.15-4.83.93.96-4.7-.16-.26a9.970 9.970 0 0 1-1.52-5.3c0-5.5 4.5-9.98 10.02-9.98 5.52 0 9.98 4.48 9.98 9.980 0 5.530-4.46 10.410-9.98 10.410Zm5.48-7.480c-.3-.15-1.780-.88-2.050-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.64-.93-2.25-.25-.58-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.08 4.5.7.3 1.26.48 1.7.62.72.23 1.37.2 1.88.12.57-.08 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35Z"/></symbol>
+</svg>
 <main class="wrap">
-<div id="aviso-cierre" hidden style="margin:12px auto;padding:10px 14px;max-width:560px;border:1px solid #b8860b;border-radius:10px;background:#2a2118;color:#f5efe7;font:600 15px/1.4 system-ui,sans-serif;text-align:center">Martes 10 de noviembre solo abren Parque Lefevre y Plaza Carolina.</div>
+<div id="aviso-cierre" hidden style="margin:12px 0 0;padding:10px 14px;border:1px solid #b8860b;border-radius:10px;background:#2a2118;font:600 15px/1.4 var(--body);text-align:center">Martes 10 de noviembre solo abren Parque Lefevre y Plaza Carolina.</div>
 <script>(function(){try{var d=new Date().toLocaleDateString("en-CA",{timeZone:"America/Panama"});if(d>="2026-11-09"&&d<="2026-11-10"){document.getElementById("aviso-cierre").hidden=false}}catch(e){}})();</script>
-  <div class="logo"><img src="logo.jpg" alt="Eurollantas S.A. Tu mejor opción" width="760" height="456"></div>
 
-  <p class="tagline">Llantas usadas</p>
+  <header class="top">
+    <img src="logo.jpg" alt="Eurollantas S.A." width="760" height="456">
+    <span class="pill" data-status>Lun–sáb 8–5</span>
+  </header>
 
-  <section class="promo" aria-labelledby="promo-t">
-    <h2 id="promo-t"><span>Llantas a</span> $9.99</h2>
-    <p class="sub">Toca tu medida y mira qué autos la usan.</p>
-    <details>
-      <summary>155/65 R14</summary>
-      <p>Spark, Beat, Matiz, Picanto, Morning, i10, Atos, Eon, Alto, Celerio, Wagon R, Sirion, March, Mirage</p>
-    </details>
-    <details>
-      <summary>185/55 R15</summary>
-      <p>Yaris, Fit/Jazz, City, Accent, i20, Rio, Swift, Mazda 2, Note, Versa, Polo, Fiesta, Mini Cooper</p>
-    </details>
-    <details>
-      <summary>225/55 R16</summary>
-      <p>Accord, Sonata, Maxima, Passat, Mondeo, Volvo S60 y S80, Clase C y E, Serie 3 y 5, A4, A6</p>
-    </details>
-    <details>
-      <summary>225/55 R17</summary>
-      <p>Mazda 6, Forester, Outback, Outlander, Compass, Maxima, Chrysler 300, Charger, Volvo S80, Clase E, Serie 5, A6</p>
-    </details>
-    <details>
-      <summary>215/45 R18</summary>
-      <p>Mazda 3, Corolla (versiones deportivas), Elantra, Cerato/Forte, Golf, Peugeot 308, Mégane, Lexus CT</p>
-    </details>
-    <details>
-      <summary>245/45 R19</summary>
-      <p>Camry, Avalon, Accord, Sonata, K5, Maxima, Malibu, Genesis, Clase C y E, Serie 3 y 5, A4, A6, Sportage</p>
-    </details>
-    <p class="note">Lista orientativa: la medida de fábrica cambia según versión y año. Escríbenos tu marca, modelo y año y te confirmamos.</p>
-    <a class="btn btn-order" href="medida.html">Busca la medida de tu carro</a>
-    <a class="btn btn-wa" href="https://wa.me/5073909390?text=Hola%20Eurollantas,%20quiero%20confirmar%20si%20la%20promoci%C3%B3n%20de%20%249.99%20le%20sirve%20a%20mi%20carro.%20Marca,%20modelo%20y%20a%C3%B1o:%20" target="_blank" rel="noopener">Confirmar mi medida</a>
-  </section>
-
-  <div class="actions">
-    <a class="btn btn-wa" href="https://wa.me/5073909390?text=Hola%20Eurollantas,%20quiero%20informaci%C3%B3n%20sobre%20llantas" target="_blank" rel="noopener">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.55 4.19 1.6 6.02L4 29l8.14-1.56a12.03 12.03 0 0 0 3.9.65C22.68 28.09 28 22.7 28 16.06 28 9.4 22.68 3 16.04 3Zm0 22.04c-1.2 0-2.38-.32-3.4-.93l-.25-.15-4.83.93.96-4.7-.16-.26a9.97 9.97 0 0 1-1.52-5.3c0-5.5 4.5-9.98 10.02-9.98 5.52 0 9.98 4.48 9.98 9.98 0 5.53-4.46 10.41-9.98 10.41Zm5.48-7.48c-.3-.15-1.78-.88-2.05-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.64-.93-2.25-.25-.58-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.08 4.5.7.3 1.26.48 1.7.62.72.23 1.37.2 1.88.12.57-.08 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35Z"/></svg>
-      Escríbenos por WhatsApp
-    </a>
-    <a class="btn btn-wa2" href="https://wa.me/50760374431?text=Hola%20Eurollantas,%20quiero%20informaci%C3%B3n%20de%20pedidos%20al%20mayor" target="_blank" rel="noopener">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.55 4.19 1.6 6.02L4 29l8.14-1.56a12.03 12.03 0 0 0 3.9.65C22.68 28.09 28 22.7 28 16.06 28 9.4 22.68 3 16.04 3Zm0 22.04c-1.2 0-2.38-.32-3.4-.93l-.25-.15-4.83.93.96-4.7-.16-.26a9.97 9.97 0 0 1-1.52-5.3c0-5.5 4.5-9.98 10.02-9.98 5.52 0 9.98 4.48 9.98 9.98 0 5.53-4.46 10.41-9.98 10.41Zm5.48-7.48c-.3-.15-1.78-.88-2.05-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.64-.93-2.25-.25-.58-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.08 4.5.7.3 1.26.48 1.7.62.72.23 1.37.2 1.88.12.57-.08 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35Z"/></svg>
-      WhatsApp pedidos al mayor
-    </a>
-    <a class="btn btn-order" href="pedido.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v1h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V3a1 1 0 0 1 1-1Zm1 2v2h4V4h-4Zm-2 5v2h2V9H8Zm4 0v2h4V9h-4Zm-4 4v2h2v-2H8Zm4 0v2h4v-2h-4Z"/></svg>
-      Pedido para talleres
-    </a>
-    <div class="mini">
-      <a href="fotos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9Zm3 14.5A4.5 4.5 0 1 1 12 8.5a4.5 4.5 0 0 1 0 9Zm0-2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>Fotos</a>
-      <a href="https://www.instagram.com/eurollantapanama" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5.2c3.52 0 3.94.01 5.33.08 3.57.16 5.23 1.85 5.39 5.39.06 1.39.08 1.8.08 5.33s-.02 3.94-.08 5.33c-.16 3.54-1.82 5.23-5.39 5.39-1.39.06-1.8.08-5.33.08s-3.94-.02-5.33-.08c-3.58-.16-5.23-1.86-5.39-5.39C5.2 19.94 5.2 19.52 5.2 16s.01-3.94.08-5.33C5.44 7.1 7.1 5.44 10.67 5.28 12.06 5.21 12.48 5.2 16 5.2ZM16 2.8c-3.58 0-4.03.02-5.44.08C5.78 3.1 3.1 5.77 2.88 10.56 2.82 11.97 2.8 12.42 2.8 16s.02 4.03.08 5.44c.22 4.78 2.88 7.46 7.68 7.68 1.41.06 1.86.08 5.44.08s4.03-.02 5.44-.08c4.78-.22 7.46-2.88 7.68-7.68.06-1.41.08-1.86.08-5.44s-.02-4.03-.08-5.44c-.22-4.78-2.88-7.46-7.68-7.68C20.03 2.82 19.58 2.8 16 2.8Zm0 6.9a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6Zm0 10.4a4.1 4.1 0 1 1 0-8.2 4.1 4.1 0 0 1 0 8.2Zm6.55-12.12a1.47 1.47 0 1 0 0 2.94 1.47 1.47 0 0 0 0-2.94Z"/></svg>Instagram</a>
-      <a href="https://www.facebook.com/share/1DuUvbq3FH/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
+  <div class="hero">
+    <img src="fotos/llantas-2.jpg" alt="Par de llantas seminuevas en Eurollantas" width="560" height="560" fetchpriority="high">
+    <div class="hero-copy">
+      <h1 data-enter>Llantas <em>seminuevas</em> en Panamá</h1>
+      <p data-enter="2">Al detal y al mayor. Instalación gratis.</p>
     </div>
-    <p class="hint">¿Prefieres llamar o guardar el número?<br>Ventas: <b>+507 390-9390</b> · Al mayor: <b>+507 6037-4431</b></p>
   </div>
 
-  <ul class="why">
-    <li><b>4</b>sucursales</li>
-    <li><b>Gratis</b>instalación con tu compra</li>
+  <div class="stack" data-enter="3">
+    <a class="btn btn-wa" href="https://wa.me/5073909390?text=Hola%20Eurollantas,%20quiero%20informaci%C3%B3n%20sobre%20llantas" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Escríbenos por WhatsApp</a>
+    <div class="row2">
+      <a class="btn btn-line" href="medida.html">Busca tu medida</a>
+      <a class="btn btn-line" href="https://wa.me/50760374431?text=Hola%20Eurollantas,%20quiero%20informaci%C3%B3n%20de%20pedidos%20al%20mayor" target="_blank" rel="noopener">Al mayor</a>
+    </div>
+  </div>
+
+  <section class="promo" aria-labelledby="promo-t">
+    <h2 id="promo-t" class="price"><small>Llantas desde</small><b>$9.99</b></h2>
+    <div class="sizes">
+      <details><summary>155/65 R14</summary><p>Spark, Beat, Matiz, Picanto, Morning, i10, Atos, Eon, Alto, Celerio, Wagon R, Sirion, March, Mirage</p></details>
+      <details><summary>185/55 R15</summary><p>Yaris, Fit/Jazz, City, Accent, i20, Rio, Swift, Mazda 2, Note, Versa, Polo, Fiesta, Mini Cooper</p></details>
+      <details><summary>225/55 R16</summary><p>Accord, Sonata, Maxima, Passat, Mondeo, Volvo S60 y S80, Clase C y E, Serie 3 y 5, A4, A6</p></details>
+      <details><summary>225/55 R17</summary><p>Mazda 6, Forester, Outback, Outlander, Compass, Maxima, Chrysler 300, Charger, Volvo S80, Clase E, Serie 5, A6</p></details>
+      <details><summary>215/45 R18</summary><p>Mazda 3, Corolla (versiones deportivas), Elantra, Cerato/Forte, Golf, Peugeot 308, Mégane, Lexus CT</p></details>
+      <details><summary>245/45 R19</summary><p>Camry, Avalon, Accord, Sonata, K5, Maxima, Malibu, Genesis, Clase C y E, Serie 3 y 5, A4, A6, Sportage</p></details>
+    </div>
+    <div class="stack">
+      <a class="btn btn-wa" href="https://wa.me/5073909390?text=Hola%20Eurollantas,%20quiero%20confirmar%20si%20la%20promoci%C3%B3n%20de%20%249.99%20le%20sirve%20a%20mi%20carro.%20Marca,%20modelo%20y%20a%C3%B1o:%20" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>¿Le sirve a mi carro?</a>
+    </div>
+  </section>
+
+  <div class="shots">
+    <a href="fotos.html"><img src="fotos/llantas-1.jpg" alt="Llantas seminuevas" width="560" height="560" loading="lazy"></a>
+    <a href="fotos.html"><img src="fotos/llantas-4.jpg" alt="Llantas seminuevas" width="560" height="560" loading="lazy"></a>
+    <a href="fotos.html"><img src="fotos/llantas-6.jpg" alt="Llantas seminuevas" width="560" height="560" loading="lazy"></a>
+  </div>
+
+  <ul class="facts">
+    <li><b>4 sucursales</b>Panamá y La Chorrera</li>
+    <li><b>Gratis</b>instalación</li>
     <li><b>Seminuevas</b>calidad premium</li>
     <li><b>Yappy</b>tarjeta o efectivo</li>
   </ul>
+  <a class="rev" href="https://maps.google.com/?cid=16659069806102511480" target="_blank" rel="noopener"><b>4.3 ★</b><span>+500 reseñas en Google →</span></a>
 
-  <a class="rev" href="https://maps.google.com/?cid=16659069806102511480" target="_blank" rel="noopener">
-    <span class="n">4.3 ★<small>Más de 500 reseñas en Google</small></span>
-    <span class="go">Ver reseñas</span>
-  </a>
-
-  <section class="branches" aria-labelledby="suc">
-    <h2 id="suc">Nuestras sucursales</h2>
-    <ul>
-      <li>
-        <img class="b-photo" src="sucursal-lefevre.jpg" width="900" height="506" loading="lazy" alt="Fachada de Eurollantas en Ernesto T. Lefevre">
-        <div class="b-top"><span class="b-name">Ernesto T. Lefevre</span><span class="b-status" data-status></span></div>
-        <p class="b-hours">Lunes a sábado · 8:00 a.m. – 5:00 p.m.</p>
-        <div class="b-actions">
-          <a class="map" href="https://maps.google.com/?cid=16659069806102511480" target="_blank" rel="noopener">Cómo llegar</a>
-          <a href="tel:+5073909390">Llamar 390-9390</a>
-        </div>
-      </li>
-      <li>
-        <img class="b-photo" src="sucursal-bethania.jpg" width="900" height="506" loading="lazy" alt="Fachada de Eurollantas en Bethania">
-        <div class="b-top"><span class="b-name">Bethania</span><span class="b-status" data-status></span></div>
-        <p class="b-hours">Lunes a sábado · 8:00 a.m. – 5:00 p.m.</p>
-        <div class="b-actions">
-          <a class="map" href="https://maps.google.com/?cid=15460818073472582458" target="_blank" rel="noopener">Cómo llegar</a>
-          <a href="tel:+5073819835">Llamar 381-9835</a>
-        </div>
-      </li>
-      <li>
-        <img class="b-photo" src="sucursal-plaza-carolina.jpg" width="900" height="506" loading="lazy" alt="Fachada de Eurollantas en Plaza Carolina, Juan Díaz">
-        <div class="b-top"><span class="b-name">Plaza Carolina (Juan Díaz)</span><span class="b-status" data-status></span></div>
-        <p class="b-hours">Lunes a sábado · 8:00 a.m. – 5:00 p.m.</p>
-        <div class="b-actions">
-          <a class="map" href="https://maps.google.com/?cid=14907370351047180534" target="_blank" rel="noopener">Cómo llegar</a>
-          <a href="tel:+5073754176">Llamar 375-4176</a>
-        </div>
-      </li>
-      <li>
-        <img class="b-photo" src="sucursal-chorrera.jpg" width="800" height="450" loading="lazy" alt="Fachada de Eurollantas en La Chorrera">
-        <div class="b-top"><span class="b-name">La Chorrera</span><span class="b-status" data-status></span></div>
-        <p class="b-hours">Lunes a sábado · 8:00 a.m. – 5:00 p.m.</p>
-        <div class="b-actions">
-          <a class="map" href="https://maps.google.com/?cid=10067649828562594726" target="_blank" rel="noopener">Cómo llegar</a>
-          <a href="tel:+5073419446">Llamar 341-9446</a>
-        </div>
-      </li>
+  <section aria-labelledby="suc">
+    <h2 id="suc">Sucursales</h2>
+    <ul class="branches">
+      <li class="branch"><img src="sucursal-lefevre.jpg" alt="Eurollantas Ernesto T. Lefevre" loading="lazy"><div><div class="b-name">Ernesto T. Lefevre</div><div class="b-links"><a href="https://maps.google.com/?cid=16659069806102511480" target="_blank" rel="noopener">Cómo llegar</a><a href="tel:+5073909390">390-9390</a></div></div></li>
+      <li class="branch"><img src="sucursal-bethania.jpg" alt="Eurollantas Bethania" loading="lazy"><div><div class="b-name">Bethania</div><div class="b-links"><a href="https://maps.google.com/?cid=15460818073472582458" target="_blank" rel="noopener">Cómo llegar</a><a href="tel:+5073819835">381-9835</a></div></div></li>
+      <li class="branch"><img src="sucursal-plaza-carolina.jpg" alt="Eurollantas Plaza Carolina, Juan Díaz" loading="lazy"><div><div class="b-name">Plaza Carolina</div><div class="b-links"><a href="https://maps.google.com/?cid=14907370351047180534" target="_blank" rel="noopener">Cómo llegar</a><a href="tel:+5073754176">375-4176</a></div></div></li>
+      <li class="branch"><img src="sucursal-chorrera.jpg" alt="Eurollantas La Chorrera" loading="lazy"><div><div class="b-name">La Chorrera</div><div class="b-links"><a href="https://maps.google.com/?cid=10067649828562594726" target="_blank" rel="noopener">Cómo llegar</a><a href="tel:+5073419446">341-9446</a></div></div></li>
     </ul>
+    <p class="hours">Lunes a sábado · 8:00 a.m. – 5:00 p.m. · Domingo cerrado</p>
   </section>
 
-  <section class="branches sizes" aria-labelledby="med">
-    <h2 id="med">Llantas por medida</h2>
+  <section aria-labelledby="otros">
+    <h2 id="otros">Más</h2>
+    <div class="row2">
+      <a class="btn btn-line" href="pedido.html">Pedido talleres</a>
+      <a class="btn btn-line" href="fotos.html">Fotos</a>
+      <a class="btn btn-line" href="https://www.instagram.com/eurollantapanama" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-line" href="https://www.facebook.com/share/1DuUvbq3FH/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="med">
+    <h2 id="med">Por medida</h2>
     <div class="chips">
       <a href="llantas-175-70-r14-panama.html">175/70R14</a>
       <a href="llantas-215-70-r16-panama.html">215/70R16</a>
@@ -276,7 +229,7 @@ body {
   </section>
 
   <section class="faq" aria-labelledby="faq-t">
-    <h2 id="faq-t">Preguntas frecuentes</h2>
+    <h2 id="faq-t">Preguntas</h2>
     <details><summary>¿La instalación tiene costo?</summary><p>No. La instalación es gratis con la compra de tus llantas.</p></details>
     <details><summary>¿Qué son las llantas seminuevas?</summary><p>Son llantas que ya se usaron poco y siguen en buen estado, a un precio mucho menor que las nuevas.</p></details>
     <details><summary>¿Cómo sé qué medida necesito?</summary><p>Está impresa en el costado de tu llanta, por ejemplo 205/55 R16. También puedes usar el buscador por marca, modelo y año, o escribirnos por WhatsApp.</p></details>
@@ -285,23 +238,22 @@ body {
     <details><summary>¿Tienen mi medida?</summary><p>Escríbenos por WhatsApp con tu medida, o con la marca, modelo y año de tu carro, y te confirmamos.</p></details>
   </section>
 
-  <p class="mgmt"><b>Gerencia:</b> <a href="https://wa.me/50766195507?text=Hola,%20soy%20%5Bnombre%5D%20de%20%5Bempresa%5D.%20Motivo:%20" target="_blank" rel="noopener">+507 6619-5507</a></p>
-
-  <p class="fine">Eurollantas S.A. Tu mejor opción. · <a href="privacidad.html" style="color:inherit">Privacidad</a></p>
+  <footer>
+    <p>Gerencia: <a href="https://wa.me/50766195507?text=Hola,%20soy%20%5Bnombre%5D%20de%20%5Bempresa%5D.%20Motivo:%20" target="_blank" rel="noopener">+507 6619-5507</a></p>
+    <p>Eurollantas S.A. Tu mejor opción. · <a href="privacidad.html">Privacidad</a></p>
+  </footer>
 </main>
 <script>
 (function () {
-  // Estado "Abierto ahora / Cerrado" según la hora de Panamá (lun–sáb 8:00–17:00)
+  document.documentElement.classList.add("loaded");
   try {
     var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Panama", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
     var get = function (t) { return parts.filter(function (p) { return p.type === t; })[0].value; };
     var day = get("weekday"), mins = (parseInt(get("hour"), 10) % 24) * 60 + parseInt(get("minute"), 10);
     var open = day !== "Sun" && mins >= 480 && mins < 1020;
-    var els = document.querySelectorAll("[data-status]");
-    for (var i = 0; i < els.length; i++) {
-      els[i].textContent = open ? "Abierto ahora" : "Cerrado";
-      els[i].className = "b-status " + (open ? "open" : "closed");
-    }
+    var el = document.querySelector("[data-status]");
+    el.textContent = open ? "● Abierto ahora" : "Cerrado · abre 8 a.m.";
+    if (open) el.classList.add("open");
   } catch (e) {}
 })();
 </script>
